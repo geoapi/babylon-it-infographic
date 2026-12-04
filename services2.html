@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Web Services - College of IT</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    :root[data-theme="midnight"] {
+      --bg-main: #090d16; --bg-nav: rgba(15, 23, 42, 0.85); --bg-surface: #0f172a;
+      --bg-card: #1e293b; --bg-card-hover: #334155; --border-color: rgba(255, 255, 255, 0.08);
+      --border-accent: rgba(99, 102, 241, 0.3); --text-main: #f8fafc; --text-muted: #94a3b8;
+      --accent-primary: #6366f1; --accent-gradient: linear-gradient(135deg, #6366f1 0%, #a855f7 100%);
+      --accent-soft: rgba(99, 102, 241, 0.12); --badge-bg: rgba(99, 102, 241, 0.1);
+      --badge-text: #818cf8; --shadow-glow: 0 10px 30px -10px rgba(99, 102, 241, 0.2);
+    }
+    :root[data-theme="light"] {
+      --bg-main: #f8fafc; --bg-nav: rgba(255, 255, 255, 0.85); --bg-surface: #ffffff;
+      --bg-card: #f1f5f9; --bg-card-hover: #e2e8f0; --border-color: #cbd5e1;
+      --border-accent: rgba(37, 99, 235, 0.3); --text-main: #0f172a; --text-muted: #475569;
+      --accent-primary: #2563eb; --accent-gradient: linear-gradient(135deg, #2563eb 0%, #0284c7 100%);
+      --accent-soft: rgba(37, 99, 235, 0.08); --badge-bg: rgba(37, 99, 235, 0.1);
+      --badge-text: #1d4ed8; --shadow-glow: 0 10px 25px -5px rgba(37, 99, 235, 0.12);
+    }
+    :root[data-theme="emerald"] {
+      --bg-main: #04120f; --bg-nav: rgba(6, 30, 25, 0.85); --bg-surface: #0a2722;
+      --bg-card: #113a33; --bg-card-hover: #184e45; --border-color: rgba(255, 255, 255, 0.08);
+      --border-accent: rgba(16, 185, 129, 0.3); --text-main: #f0fdf4; --text-muted: #94a3b8;
+      --accent-primary: #10b981; --accent-gradient: linear-gradient(135deg, #10b981 0%, #14b8a6 100%);
+      --accent-soft: rgba(16, 185, 129, 0.12); --badge-bg: rgba(16, 185, 129, 0.12);
+      --badge-text: #34d399; --shadow-glow: 0 10px 30px -10px rgba(16, 185, 129, 0.25);
+    }
+    :root[data-theme="amethyst"] {
+      --bg-main: #0f0a1c; --bg-nav: rgba(24, 15, 43, 0.85); --bg-surface: #1d1334;
+      --bg-card: #2c1d4d; --bg-card-hover: #3d2a68; --border-color: rgba(255, 255, 255, 0.08);
+      --border-accent: rgba(168, 85, 247, 0.3); --text-main: #faf5ff; --text-muted: #a78bfa;
+      --accent-primary: #a855f7; --accent-gradient: linear-gradient(135deg, #a855f7 0%, #ec4899 100%);
+      --accent-soft: rgba(168, 85, 247, 0.15); --badge-bg: rgba(168, 85, 247, 0.12);
+      --badge-text: #c084fc; --shadow-glow: 0 10px 30px -10px rgba(168, 85, 247, 0.3);
+    }
+    :root[data-theme="amber"] {
+      --bg-main: #120d08; --bg-nav: rgba(31, 20, 11, 0.85); --bg-surface: #21160d;
+      --bg-card: #332316; --bg-card-hover: #473220; --border-color: rgba(255, 255, 255, 0.08);
+      --border-accent: rgba(245, 158, 11, 0.3); --text-main: #fffbeb; --text-muted: #d97706;
+      --accent-primary: #f59e0b; --accent-gradient: linear-gradient(135deg, #f59e0b 0%, #ea580c 100%);
+      --accent-soft: rgba(245, 158, 11, 0.12); --badge-bg: rgba(245, 158, 11, 0.12);
+      --badge-text: #fbbf24; --shadow-glow: 0 10px 30px -10px rgba(245, 158, 11, 0.25);
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    /* Arabic Typography & RTL Overrides */
+    html[lang="ar"] body {
+      font-family: 'Cairo', system-ui, -apple-system, sans-serif;
+    }
+    html[lang="ar"] h1,
+    html[lang="ar"] h2,
+    html[lang="ar"] h3,
+    html[lang="ar"] span {
+      letter-spacing: 0 !important;
+    }
+
+    .bg-nav-glass { background-color: var(--bg-nav); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+    .bg-surface-theme { background-color: var(--bg-surface); }
+    .bg-card-theme { background-color: var(--bg-card); }
+    .border-theme { border-color: var(--border-color); }
+    .border-accent-theme { border-color: var(--border-accent); }
+    .text-main-theme { color: var(--text-main); }
+    .text-muted-theme { color: var(--text-muted); }
+    .accent-bg { background-color: var(--accent-primary); }
+    .accent-soft-bg { background-color: var(--accent-soft); }
+    .accent-gradient-bg { background: var(--accent-gradient); }
+    .accent-text { color: var(--accent-primary); }
+    .badge-bg { background-color: var(--badge-bg); }
+    .badge-text { color: var(--badge-text); }
+    .shadow-glow { box-shadow: var(--shadow-glow); }
+    .fade-in { animation: fadeIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--bg-main); }
+    ::-webkit-scrollbar-thumb { background: var(--bg-card-hover); border-radius: 9999px; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-indigo-500 selection:text-white">
+  <nav class="sticky top-0 z-50 bg-nav-glass border-b border-theme transition-colors duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+      
+      <!-- Logo & Brand -->
+      <a href="https://itbabylon.org" class="flex items-center gap-3 group shrink-0">
+        <img src="https://github.com/geoapi/babylon-it-infographic/blob/main/download.jpg?raw=true" 
+             onerror="this.onerror=null; this.src='https://placehold.co/80x80/2563eb/ffffff?text=IT';" 
+             alt="College Logo" class="w-10 h-10 object-contain rounded-xl">
+        <div>
+          <span data-i18n="brandTitle" class="font-extrabold text-sm tracking-tight block text-main-theme group-hover:opacity-80 transition-opacity">IT Babylon</span>
+          <span data-i18n="brandSubtitle" class="text-[11px] text-muted-theme block -mt-0.5 font-medium">University of Babylon</span>
+        </div>
+      </a>
+
+      <!-- Desktop Menu Links -->
+      <div class="hidden xl:flex items-center gap-1.5 text-xs font-semibold">
+        <a href="index.html" data-i18n="navHome" class="px-3 py-1.5 rounded-lg bg-card-theme border border-theme text-main-theme hover:border-accent-theme transition-all">Home</a>
+        <a href="https://jiinc.uobabylon.edu.iq/" target="_blank" class="px-3 py-1.5 rounded-lg bg-card-theme border border-theme text-main-theme hover:border-accent-theme transition-all flex items-center gap-1.5">
+          <i data-lucide="newspaper" class="w-3.5 h-3.5 accent-text"></i> <span data-i18n="navJournal">JIINC Journal</span>
+        </a>
+        <a href="https://moodle.itbabylon.org" target="_blank" class="px-3 py-1.5 rounded-lg bg-card-theme border border-theme text-main-theme hover:border-accent-theme transition-all flex items-center gap-1.5">
+          <i data-lucide="book-open" class="w-3.5 h-3.5 accent-text"></i> <span data-i18n="navMoodle">Moodle</span>
+        </a>
+        <a href="https://booking.itbabylon.org" target="_blank" class="px-3 py-1.5 rounded-lg bg-card-theme border border-theme text-main-theme hover:border-accent-theme transition-all flex items-center gap-1.5">
+          <i data-lucide="calendar" class="w-3.5 h-3.5 accent-text"></i> <span data-i18n="navBooking">Booking</span>
+        </a>
+        <a href="https://rasana.itbabylon.org" target="_blank" data-i18n="navRasana" class="px-3 py-1.5 rounded-lg bg-card-theme border border-theme text-main-theme hover:border-accent-theme transition-all">Rasana</a>
+        <a href="https://exammon.itbabylon.org/" target="_blank" data-i18n="navExams" class="px-3 py-1.5 rounded-lg bg-card-theme border border-theme text-main-theme hover:border-accent-theme transition-all">Exams Monitoring System</a>
+        <a href="#" class="px-3 py-1.5 rounded-lg bg-surface-theme border border-accent-theme text-main-theme transition-all shadow-glow flex items-center gap-1.5">
+          <i data-lucide="layout-grid" class="w-3.5 h-3.5 accent-text"></i> <span data-i18n="navServices">Web Services</span>
+        </a>
+      </div>
+
+      <!-- Right Toolbar: Language Flags + Theme Switcher + Mobile Hamburger -->
+      <div class="flex items-center gap-2">
+        
+        <!-- Language Flag Switcher (Iraq / UK) -->
+        <div class="flex items-center gap-1 p-1 rounded-xl bg-surface-theme border border-theme" role="group" aria-label="Language Switcher">
+          <button onclick="setLanguage('ar')" id="lang-ar" title="العربية (العراق)" class="w-7 h-7 rounded-lg transition-all flex items-center justify-center">
+            <!-- Iraqi Flag SVG -->
+            <svg class="w-4 h-3 rounded-[2px] shadow-xs" viewBox="0 0 36 24" xmlns="http://www.w3.org/2000/svg">
+              <rect width="36" height="8" y="0" fill="#CE1126"/>
+              <rect width="36" height="8" y="8" fill="#FFFFFF"/>
+              <rect width="36" height="8" y="16" fill="#000000"/>
+              <text x="18" y="14.2" font-family="sans-serif" font-size="6.2" font-weight="bold" fill="#007A3D" text-anchor="middle">الله اكبر</text>
+            </svg>
+          </button>
+          <button onclick="setLanguage('en')" id="lang-en" title="English (UK)" class="w-7 h-7 rounded-lg transition-all flex items-center justify-center">
+            <!-- UK Flag SVG -->
+            <svg class="w-4 h-3 rounded-[2px] shadow-xs" viewBox="0 0 60 30" xmlns="http://www.w3.org/2000/svg">
+              <clipPath id="uk-clip"><path d="M0,0 v30 h60 v-30 z"/></clipPath>
+              <g clip-path="url(#uk-clip)">
+                <path d="M0,0 v30 h60 v-30 z" fill="#012169"/>
+                <path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/>
+                <path d="M0,0 L60,30 M60,0 L0,30" stroke="#C8102E" stroke-width="3"/>
+                <path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"/>
+                <path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"/>
+              </g>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Theme Switcher Palette -->
+        <div class="hidden sm:flex items-center gap-1 p-1 rounded-xl bg-surface-theme border border-theme">
+          <button onclick="setTheme('midnight')" id="btn-midnight" title="Midnight Slate" class="w-7 h-7 rounded-lg text-xs font-bold transition-all flex items-center justify-center"><span class="w-3.5 h-3.5 rounded-full bg-indigo-500"></span></button>
+          <button onclick="setTheme('light')" id="btn-light" title="Clean Light" class="w-7 h-7 rounded-lg text-xs font-bold transition-all flex items-center justify-center"><span class="w-3.5 h-3.5 rounded-full bg-blue-500"></span></button>
+          <button onclick="setTheme('emerald')" id="btn-emerald" title="Deep Emerald" class="w-7 h-7 rounded-lg text-xs font-bold transition-all flex items-center justify-center"><span class="w-3.5 h-3.5 rounded-full bg-emerald-500"></span></button>
+          <button onclick="setTheme('amethyst')" id="btn-amethyst" title="Amethyst Purple" class="w-7 h-7 rounded-lg text-xs font-bold transition-all flex items-center justify-center"><span class="w-3.5 h-3.5 rounded-full bg-purple-500"></span></button>
+          <button onclick="setTheme('amber')" id="btn-amber" title="Carbon Amber" class="w-7 h-7 rounded-lg text-xs font-bold transition-all flex items-center justify-center"><span class="w-3.5 h-3.5 rounded-full bg-amber-500"></span></button>
+        </div>
+
+        <!-- Mobile Navigation Toggle Button -->
+        <button id="mobile-menu-btn" onclick="toggleMobileMenu()" aria-label="Toggle Navigation Menu" class="xl:hidden flex items-center justify-center p-2 rounded-xl bg-surface-theme border border-theme text-main-theme hover:border-accent-theme transition-all focus:outline-none">
+          <i data-lucide="menu" id="menu-icon-open" class="w-5 h-5"></i>
+          <i data-lucide="x" id="menu-icon-close" class="w-5 h-5 hidden"></i>
+        </button>
+      </div>
+
+    </div>
+
+    <!-- Mobile Navigation Dropdown Panel -->
+    <div id="mobile-menu" class="hidden xl:hidden border-t border-theme bg-surface-theme px-4 pt-3 pb-5 space-y-2 text-xs font-semibold fade-in">
+      <div class="flex sm:hidden items-center justify-between px-3 py-2 rounded-xl bg-card-theme border border-theme mb-2">
+        <span data-i18n="themeLabel" class="text-muted-theme">Theme</span>
+        <div class="flex items-center gap-1.5">
+          <button onclick="setTheme('midnight')" class="w-5 h-5 rounded-full bg-indigo-500"></button>
+          <button onclick="setTheme('light')" class="w-5 h-5 rounded-full bg-blue-500"></button>
+          <button onclick="setTheme('emerald')" class="w-5 h-5 rounded-full bg-emerald-500"></button>
+          <button onclick="setTheme('amethyst')" class="w-5 h-5 rounded-full bg-purple-500"></button>
+          <button onclick="setTheme('amber')" class="w-5 h-5 rounded-full bg-amber-500"></button>
+        </div>
+      </div>
+
+      <a href="index.html" data-i18n="mobHome" class="block px-3 py-2.5 rounded-xl bg-card-theme border border-theme text-main-theme hover:border-accent-theme transition-all">Home Portal</a>
+      <a href="https://jiinc.uobabylon.edu.iq/" target="_blank" class="flex items-center gap-2 px-3 py-2.5 rounded-xl bg-card-theme border border-theme text-main-theme hover:border-accent-theme transition-all">
+        <i data-lucide="newspaper" class="w-4 h-4 accent-text"></i> <span data-i18n="navJournal">JIINC Journal</span>
+      </a>
+      <a href="https://moodle.itbabylon.org" target="_blank" class="flex items-center gap-2 px-3 py-2.5 rounded-xl bg-card-theme border border-theme text-main-theme hover:border-accent-theme transition-all">
+        <i data-lucide="book-open" class="w-4 h-4 accent-text"></i> <span data-i18n="mobMoodle">Moodle E-Learning</span>
+      </a>
+      <a href="https://booking.itbabylon.org" target="_blank" class="flex items-center gap-2 px-3 py-2.5 rounded-xl bg-card-theme border border-theme text-main-theme hover:border-accent-theme transition-all">
+        <i data-lucide="calendar" class="w-4 h-4 accent-text"></i> <span data-i18n="mobBooking">Hall Booking System</span>
+      </a>
+      <a href="https://rasana.itbabylon.org" target="_blank" data-i18n="mobRasana" class="block px-3 py-2.5 rounded-xl bg-card-theme border border-theme text-main-theme hover:border-accent-theme transition-all">Rasana Academic Quality</a>
+      <a href="https://exammon.itbabylon.org/" target="_blank" data-i18n="navExams" class="block px-3 py-2.5 rounded-xl bg-card-theme border border-theme text-main-theme hover:border-accent-theme transition-all">Exams Monitoring System</a>
+      <a href="#" class="flex items-center gap-2 px-3 py-2.5 rounded-xl bg-card-theme border border-accent-theme text-main-theme shadow-glow transition-all">
+        <i data-lucide="layout-grid" class="w-4 h-4 accent-text"></i> <span data-i18n="navServices">Web Services</span>
+      </a>
+    </div>
+  </nav>
+
+  <header class="relative overflow-hidden py-12 px-4 sm:px-6 lg:px-8 border-b border-theme bg-surface-theme">
+    <div class="max-w-7xl mx-auto text-center space-y-4">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold badge-bg badge-text border border-accent-theme">
+        <i data-lucide="server" class="w-3.5 h-3.5"></i> <span data-i18n="heroBadge">Integrated Digital Infrastructure</span>
+      </div>
+      <h1 class="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-main-theme">
+        <span data-i18n="heroTitlePre">Centralized</span> <span data-i18n="heroTitleHighlight" class="bg-clip-text text-transparent accent-gradient-bg">Web Services</span>
+      </h1>
+      <p data-i18n="heroSubtitle" class="text-sm sm:text-base text-muted-theme max-w-2xl mx-auto font-normal leading-relaxed">
+        Access all essential academic systems, learning management platforms, tracking services, and institutional resources from one directory.
+      </p>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 flex-grow w-full space-y-8">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div>
+        <h2 data-i18n="dirTitle" class="text-lg font-bold text-main-theme">Services Directory</h2>
+        <p data-i18n="dirSubtitle" class="text-xs text-muted-theme">Find the academic or administrative tool you need.</p>
+      </div>
+      <div class="relative min-w-[260px] w-full sm:w-80">
+        <i data-lucide="search" class="w-4 h-4 text-muted-theme absolute start-3 top-1/2 -translate-y-1/2"></i>
+        <input type="text" id="search-services" onkeyup="filterServices()" data-i18n-placeholder="searchPlaceholder" placeholder="Search services..." class="w-full ps-9 pe-4 py-2 rounded-xl bg-surface-theme border border-theme text-xs text-main-theme placeholder:text-muted-theme focus:outline-none focus:border-accent-theme transition-colors">
+      </div>
+    </div>
+    <div id="services-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+  </main>
+
+  <footer class="bg-surface-theme border-t border-theme py-8 px-4 mt-auto">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-muted-theme text-center md:text-start">
+      <div>
+        <p data-i18n="footerTitle" class="font-bold text-main-theme">University of Babylon - College of Information Technology</p>
+        <p data-i18n="footerSub" class="text-[11px] mt-0.5">Centralized Web Services Directory - All rights reserved.</p>
+      </div>
+      <div class="flex flex-wrap items-center gap-4 text-xs justify-center md:justify-start">
+        <a href="index.html" data-i18n="footerHome" class="hover:text-main-theme transition-colors">Portal Home</a>
+        <a href="#" data-i18n="footerServices" class="hover:text-main-theme transition-colors">Web Services</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const servicesData = [
+      {
+        id: 'dfms',
+        url: 'https://dfms.itbabylon.org/',
+        icon: 'files',
+        en: {
+          title: 'Document Flow Management System',
+          desc: 'One institution. One trusted record. Every document accounted for. The college\'s official platform for managing incoming and outgoing correspondence, coordinating internal document distribution, and maintaining a centralized, searchable electronic archive.',
+          buttonLabel: 'Access Service'
+        },
+        ar: {
+          title: 'نظام إدارة انسيابية الوثائق والأرشفة (DFMS)',
+          desc: 'مؤسسة واحدة، سجل موثوق واحد، وكل وثيقة تحت المتابعة. المنصة الرسمية للكلية لإدارة البريد الصادر والوارد، وتنسيق توزيع المراسلات الداخلية، وحفظ أرشيف إلكتروني مركزي قابل للبحث.',
+          buttonLabel: 'الدخول إلى الخدمة'
+        }
+      },
+      {
+        id: 'jiinc',
+        url: 'https://jiinc.uobabylon.edu.iq/',
+        icon: 'newspaper',
+        en: {
+          title: 'JIINC Journal',
+          desc: 'Journal of Information, Intelligence and Network Computing for premier academic publishing.'
+        },
+        ar: {
+          title: 'مجلة JIINC العلمية',
+          desc: 'مجلة المعلومات والذكاء وحوسبة الشبكات للنشر الأكاديمي والبحثي الرصين.'
+        }
+      },
+      {
+        id: 'uobres',
+        url: 'https://uob.aldeyah.com/',
+        icon: 'book-open',
+        en: {
+          title: 'ITBabylon Researchers',
+          desc: 'Research profile for our academics along with their published articles and work.'
+        },
+        ar: {
+          title: 'باحثو كلية تكنولوجيا المعلومات',
+          desc: 'الملفات البحثية لأعضاء الهيئة التدريسية في الكلية مع أبحاثهم ومؤلفاتهم المنشورة.'
+        }
+      },
+      {
+        id: 'moodle',
+        url: 'https://moodle.itbabylon.org',
+        icon: 'book-open',
+        en: {
+          title: 'Moodle LMS',
+          desc: 'The centralized Learning Management System for coursework, assignments, and lectures.'
+        },
+        ar: {
+          title: 'نظام إدارة التعلم الإلكتروني (Moodle)',
+          desc: 'المنصة المركزية لإدارة المقررات الدراسية، والواجبات، والمحاضرات الإلكترونية للطلبة والتدريسيين.'
+        }
+      },
+      {
+        id: 'booking',
+        url: 'https://booking.itbabylon.org',
+        icon: 'calendar',
+        en: {
+          title: 'Booking System',
+          desc: 'Reserve academic halls, specialized labs, and technological resources across the IT college.'
+        },
+        ar: {
+          title: 'نظام حجز القاعات والمختبرات',
+          desc: 'حجز القاعات الدراسية، والمختبرات التخصصية، والموارد التقنية في كلية تكنولوجيا المعلومات.'
+        }
+      },
+      {
+        id: 'rasana',
+        url: 'https://rasana.itbabylon.org',
+        icon: 'file-check-2',
+        en: {
+          title: 'Rasana Platform',
+          desc: 'Institutional academic tracking, roster system, and integrated scientific evaluation.'
+        },
+        ar: {
+          title: 'منصة الرصانة العلمية',
+          desc: 'نظام المتابعة الأكاديمية المؤسسية، والجداول الدراسية، والتقييم العلمي المتكامل.'
+        }
+      },
+      {
+        id: 'exammon',
+        url: 'https://exammon.itbabylon.org/',
+        icon: 'monitor-check',
+        en: {
+          title: 'Exams Monitoring',
+          desc: 'Comprehensive oversight system to monitor, control, and review academic examinations.'
+        },
+        ar: {
+          title: 'نظام إدارة ومراقبة الامتحانات',
+          desc: 'منظومة شاملة لمتابعة وإدارة ومراقبة سير الامتحانات الأكاديمية وتدقيقها.'
+        }
+      },
+      {
+        id: 'gradtrack',
+        url: 'https://gradtrack.itbabylon.org/',
+        icon: 'graduation-cap',
+        en: {
+          title: 'Graduates Tracking System',
+          desc: 'Stay connected with alumni. Platform for career tracking, networking, and university engagement.'
+        },
+        ar: {
+          title: 'نظام متابعة الخريجين',
+          desc: 'تواصل مستمر مع خريجي الكلية؛ منصة لمتابعة المسارات الوظيفية والتشبيك والتفاعل مع الجامعة.'
+        }
+      },
+      {
+        id: 'cert',
+        url: 'https://cert.itbabylon.org',
+        icon: 'award',
+        en: {
+          title: 'Certificates System',
+          desc: 'A service to create, issue, and manage certificates for academic events, workshops, and conferences.'
+        },
+        ar: {
+          title: 'نظام إصدار الشهادات الإلكترونية',
+          desc: 'خدمة متكاملة لإنشاء وإصدار وإدارة شهادات المشاركة للندوات وورش العمل والمؤتمرات العلمية.'
+        }
+      },
+      {
+        id: 'coolify',
+        url: 'https://vps.itbabylon.org',
+        icon: 'server-cog',
+        en: {
+          title: 'Coolify VPS Platform',
+          desc: 'Open-source, self-hosted platform as a service (PaaS) to seamlessly manage applications, databases, and remote servers.'
+        },
+        ar: {
+          title: 'منصة الاستضافة السحابية (Coolify VPS)',
+          desc: 'منصة سحابية مفتوحة المصدر لإدارة ونشر التطبيقات وقواعد البيانات والخوادم بسلاسة.'
+        }
+      },
+      {
+        id: 'tickets',
+        url: 'https://tickets.itbabylon.org',
+        icon: 'ticket',
+        en: {
+          title: 'Support Ticketing System',
+          desc: 'Submit and manage technical support requests, report infrastructure issues, and receive assistance from the IT helpdesk.'
+        },
+        ar: {
+          title: 'نظام تذاكر الدعم الفني',
+          desc: 'تقديم ومتابعة طلبات الدعم الفني، والإبلاغ عن الأعطال التقنية، والحصول على المساعدة من فريق تكنولوجيا المعلومات.'
+        }
+      },
+      {
+        id: 'plagiarism',
+        url: 'https://plag.itbabylon.org',
+        icon: 'file-search',
+        en: {
+          title: 'Plagiarism Checking System',
+          desc: 'Submit academic papers, research articles, and assignments for comprehensive plagiarism detection and originality verification.'
+        },
+        ar: {
+          title: 'نظام فحص الاستلال العلمي',
+          desc: 'فحص البحوث العلمية، والرسائل الأكاديمية، والتقارير للتحقق من الأصالة ونسب الاقتباس العلمي.'
+        }
+      },
+      {
+        id: 'attend',
+        url: 'https://attend.itbabylon.org',
+        icon: 'user-check',
+        en: {
+          title: 'Employees Attendance',
+          desc: 'Administrative system to manage, track, and review employee attendance and timesheets.'
+        },
+        ar: {
+          title: 'نظام حضور وانصراف المنتسبين',
+          desc: 'نظام إداري لإدارة ومتابعة وتدقيق سجلات الحضور والانصراف وساعات العمل للموظفين.'
+        }
+      },
+      {
+        id: 'pay-cfms',
+        url: 'https://pay.itbabylon.org',
+        icon: 'receipt',
+        en: {
+          title: 'College Financial Management System',
+          desc: 'Manage student tuition fees, financial records, payment tracking, and official electronic receipts.'
+        },
+        ar: {
+          title: 'النظام المالي للكلية (CFMS)',
+          desc: 'إدارة الأقساط الدراسية للطلبة، والسجلات المالية، ومتابعة الدفعات وإصدار الوصولات الإلكترونية الرسمية.'
+        }
+      },
+      {
+        id: 'husamshakir',
+        url: 'https://husamshakir.itbabylon.org/',
+        icon: 'heart-handshake',
+        en: {
+          title: 'Husam Shakir Interest-Free Fund',
+          desc: 'Zero-interest funding and financial support project providing accessible, interest-free assistance.'
+        },
+        ar: {
+          title: 'صندوق حسام شاكر للقرض الحسن',
+          desc: 'مبادرة دعم وتمويل تكافلي بدون فوائد لتقديم المساعدة المالية الميسّرة.'
+        }
+      },
+      {
+        id: 'thesis-repo',
+        url: 'https://thesis.itbabylon.org/',
+        icon: 'book-marked',
+        en: {
+          title: 'Theses & Research Journal Repo.',
+          desc: 'Digital repository and management platform for archiving, reviewing, and publishing postgraduate theses and academic research.'
+        },
+        ar: {
+          title: 'مستودع الأطاريح والبحوث العلمية',
+          desc: 'مستودع رقمي ومنصة إدارة لأرشفة ومراجعة ونشر رسائل الماجستير وأطاريح الدكتوراه والبحوث الأكاديمية.'
+        }
+      }
+    ];
+
+    const i18n = {
+      en: {
+        pageTitle: 'Web Services - College of IT',
+        brandTitle: 'IT Babylon',
+        brandSubtitle: 'University of Babylon',
+        navHome: 'Home',
+        navJournal: 'JIINC Journal',
+        navMoodle: 'Moodle',
+        navBooking: 'Booking',
+        navRasana: 'Rasana',
+        navExams: 'Exams Monitoring System',
+        navServices: 'Web Services',
+        themeLabel: 'Theme',
+        mobHome: 'Home Portal',
+        mobMoodle: 'Moodle E-Learning',
+        mobBooking: 'Hall Booking System',
+        mobRasana: 'Rasana Academic Quality',
+        heroBadge: 'Integrated Digital Infrastructure',
+        heroTitlePre: 'Centralized',
+        heroTitleHighlight: 'Web Services',
+        heroSubtitle: 'Access all essential academic systems, learning management platforms, tracking services, and institutional resources from one directory.',
+        dirTitle: 'Services Directory',
+        dirSubtitle: 'Find the academic or administrative tool you need.',
+        searchPlaceholder: 'Search services...',
+        defaultButton: 'Open Service',
+        footerTitle: 'University of Babylon - College of Information Technology',
+        footerSub: 'Centralized Web Services Directory - All rights reserved.',
+        footerHome: 'Portal Home',
+        footerServices: 'Web Services'
+      },
+      ar: {
+        pageTitle: 'الخدمات الإلكترونية - كلية تكنولوجيا المعلومات',
+        brandTitle: 'تكنولوجيا المعلومات',
+        brandSubtitle: 'جامعة بابل',
+        navHome: 'الرئيسية',
+        navJournal: 'مجلة JIINC العلمية',
+        navMoodle: 'منصة مودل',
+        navBooking: 'حجز القاعات',
+        navRasana: 'نظام الرصانة',
+        navExams: 'نظام إدارة ومراقبة الامتحانات',
+        navServices: 'الخدمات الإلكترونية',
+        themeLabel: 'المظهر',
+        mobHome: 'البوابة الرئيسية',
+        mobMoodle: 'منصة التعليم الإلكتروني (Moodle)',
+        mobBooking: 'نظام حجز القاعات والمختبرات',
+        mobRasana: 'نظام الرصانة العلمية',
+        heroBadge: 'بنية تحتية رقمية متكاملة',
+        heroTitlePre: 'الخدمات',
+        heroTitleHighlight: 'الإلكترونية المركزية',
+        heroSubtitle: 'الوصول إلى جميع الأنظمة الأكاديمية، ومنصات إدارة التعلم، وخدمات المتابعة، والموارد المؤسسية من دليل واحد.',
+        dirTitle: 'دليل الخدمات الإلكترونية',
+        dirSubtitle: 'ابحث عن المنصة الأكاديمية أو الأداة الإدارية التي تحتاجها.',
+        searchPlaceholder: 'ابحث في الخدمات...',
+        defaultButton: 'فتح الخدمة',
+        footerTitle: 'جامعة بابل - كلية تكنولوجيا المعلومات',
+        footerSub: 'دليل الخدمات الإلكترونية المركزية - جميع الحقوق محفوظة.',
+        footerHome: 'البوابة الرئيسية',
+        footerServices: 'الخدمات الإلكترونية'
+      }
+    };
+
+    let activeLang = localStorage.getItem('itbabylon_lang') || 'en';
+    let activeTheme = localStorage.getItem('itbabylon_theme') || 'light';
+
+    function setLanguage(lang) {
+      activeLang = lang;
+      localStorage.setItem('itbabylon_lang', lang);
+
+      const htmlEl = document.documentElement;
+      htmlEl.setAttribute('lang', lang);
+      htmlEl.setAttribute('dir', lang === 'ar' ? 'rtl' : 'ltr');
+
+      const dict = i18n[lang];
+      document.title = dict.pageTitle;
+
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) el.textContent = dict[key];
+      });
+
+      document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+        const key = el.getAttribute('data-i18n-placeholder');
+        if (dict[key]) el.setAttribute('placeholder', dict[key]);
+      });
+
+      ['ar', 'en'].forEach(l => {
+        const btn = document.getElementById(`lang-${l}`);
+        if (btn) {
+          btn.className = l === lang
+            ? 'w-7 h-7 rounded-lg transition-all flex items-center justify-center ring-2 ring-indigo-500/80 bg-card-theme'
+            : 'w-7 h-7 rounded-lg transition-all flex items-center justify-center opacity-55 hover:opacity-100';
+        }
+      });
+
+      renderServices();
+      filterServices();
+    }
+
+    function setTheme(themeKey) {
+      activeTheme = themeKey;
+      localStorage.setItem('itbabylon_theme', themeKey);
+      document.documentElement.setAttribute('data-theme', themeKey);
+      ['midnight', 'light', 'emerald', 'amethyst', 'amber'].forEach(t => {
+        const btn = document.getElementById(`btn-${t}`);
+        if (btn) {
+          btn.className = t === themeKey
+            ? 'w-7 h-7 rounded-lg text-xs font-bold transition-all flex items-center justify-center ring-2 ring-indigo-500/80 bg-card-theme'
+            : 'w-7 h-7 rounded-lg text-xs font-bold transition-all flex items-center justify-center opacity-60 hover:opacity-100';
+        }
+      });
+    }
+
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobile-menu');
+      const openIcon = document.getElementById('menu-icon-open');
+      const closeIcon = document.getElementById('menu-icon-close');
+      if (!menu) return;
+      const isHidden = menu.classList.contains('hidden');
+      menu.classList.toggle('hidden', !isHidden);
+      if (openIcon) openIcon.classList.toggle('hidden', isHidden);
+      if (closeIcon) closeIcon.classList.toggle('hidden', !isHidden);
+    }
+
+    function filterServices() {
+      const inputEl = document.getElementById('search-services');
+      const query = (inputEl ? inputEl.value : '').toLowerCase().trim();
+      servicesData.forEach(service => {
+        const cardEl = document.getElementById(`service-${service.id}`);
+        if (!cardEl) return;
+        const match =
+          service.en.title.toLowerCase().includes(query) ||
+          service.en.desc.toLowerCase().includes(query) ||
+          service.ar.title.toLowerCase().includes(query) ||
+          service.ar.desc.toLowerCase().includes(query);
+        cardEl.style.display = match ? 'flex' : 'none';
+      });
+    }
+
+    function renderServices() {
+      const container = document.getElementById('services-grid');
+      if (!container) return;
+      const defaultBtnLabel = i18n[activeLang].defaultButton;
+
+      container.innerHTML = servicesData.map(service => {
+        const content = service[activeLang];
+        return `
+          <div id="service-${service.id}" class="fade-in flex flex-col p-6 rounded-2xl bg-surface-theme border border-theme hover:border-accent-theme shadow-sm hover:shadow-glow transition-all group">
+            <div class="flex items-center gap-4 mb-4">
+              <div class="p-3.5 rounded-xl accent-soft-bg flex items-center justify-center shrink-0">
+                <i data-lucide="${service.icon}" class="w-6 h-6 accent-text"></i>
+              </div>
+              <div>
+                <h3 class="font-bold text-base text-main-theme group-hover:text-indigo-500 transition-colors">${content.title}</h3>
+              </div>
+            </div>
+            <p class="text-sm text-muted-theme mb-6 flex-grow leading-relaxed">${content.desc}</p>
+            <a href="${service.url}" target="_blank" class="inline-flex items-center justify-center gap-2 w-full py-2.5 rounded-xl bg-card-theme border border-theme text-main-theme text-xs font-bold hover:bg-accent-soft-bg hover:border-accent-theme hover:text-accent-primary transition-all">
+              ${content.buttonLabel || defaultBtnLabel}
+              <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+            </a>
+          </div>
+        `;
+      }).join('');
+
+      try {
+        if (typeof lucide !== 'undefined' && lucide.createIcons) lucide.createIcons();
+      } catch (err) {
+        console.error(err);
+      }
+    }
+
+    function init() {
+      setTheme(activeTheme);
+      setLanguage(activeLang);
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', init);
+    } else {
+      init();
+    }
+  </script>
+</body>
+</html>
