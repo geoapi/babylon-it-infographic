@@ -114,12 +114,10 @@
             transition: background-color 0.3s ease, color 0.3s ease;
         }
 
-        /* Arabic Font Override */
         html[lang="ar"] body {
             font-family: 'Cairo', system-ui, -apple-system, sans-serif;
         }
 
-        /* Remove tight letter-spacing on Arabic headings */
         html[lang="ar"] h1,
         html[lang="ar"] h2,
         html[lang="ar"] h3,
@@ -182,7 +180,7 @@
                     </div>
                 </a>
 
-                <!-- Desktop Menu Links (Hidden on Mobile) -->
+                <!-- Desktop Menu Links -->
                 <div class="hidden xl:flex items-center gap-1.5 text-xs font-semibold">
                     <a href="https://itbabylon.org" data-i18n="navHome" class="px-3 py-1.5 rounded-lg bg-card-theme border border-theme text-main-theme hover:border-accent-theme transition-all">Home</a>
                     <a href="https://jiinc.uobabylon.edu.iq/" target="_blank" class="px-3 py-1.5 rounded-lg bg-card-theme border border-theme text-main-theme hover:border-accent-theme transition-all flex items-center gap-1.5">
@@ -191,4 +189,657 @@
                     <a href="https://moodle.itbabylon.org" target="_blank" class="px-3 py-1.5 rounded-lg bg-card-theme border border-theme text-main-theme hover:border-accent-theme transition-all flex items-center gap-1.5">
                         <i data-lucide="book-open" class="w-3.5 h-3.5 accent-text"></i> <span data-i18n="navMoodle">Moodle</span>
                     </a>
-                    <a href="https://booking.itbabylon.org" target="_blank" class="px-3 py-1.5 rounded-lg bg-card-theme border border-theme text-main-theme hover:border-accent
+                    <a href="https://booking.itbabylon.org" target="_blank" class="px-3 py-1.5 rounded-lg bg-card-theme border border-theme text-main-theme hover:border-accent-theme transition-all flex items-center gap-1.5">
+                        <i data-lucide="calendar" class="w-3.5 h-3.5 accent-text"></i> <span data-i18n="navBooking">Booking</span>
+                    </a>
+                    <a href="https://rasana.itbabylon.org" target="_blank" data-i18n="navRasana" class="px-3 py-1.5 rounded-lg bg-card-theme border border-theme text-main-theme hover:border-accent-theme transition-all">Rasana</a>
+                    <a href="https://exammon.itbabylon.org/" target="_blank" data-i18n="navExams" class="px-3 py-1.5 rounded-lg bg-card-theme border border-theme text-main-theme hover:border-accent-theme transition-all">Exams Portal</a>
+                    <a href="services.html" class="px-3 py-1.5 rounded-lg bg-surface-theme border border-accent-theme text-main-theme hover:bg-card-theme transition-all shadow-glow flex items-center gap-1.5">
+                        <i data-lucide="layout-grid" class="w-3.5 h-3.5 accent-text"></i> <span data-i18n="navServices">Web Services</span>
+                    </a>
+                </div>
+
+                <!-- Right Toolbar: Language Switcher + Theme Switcher + Mobile Hamburger -->
+                <div class="flex items-center gap-2">
+                    
+                    <!-- Language Flag Switcher (Iraq / UK) -->
+                    <div class="flex items-center gap-1 p-1 rounded-xl bg-surface-theme border border-theme" role="group" aria-label="Language Switcher">
+                        <button onclick="setLanguage('ar')" id="lang-ar" title="العربية (العراق)" class="w-7 h-7 rounded-lg transition-all flex items-center justify-center">
+                            <svg class="w-4 h-3 rounded-[2px] shadow-xs" viewBox="0 0 36 24" xmlns="http://www.w3.org/2000/svg">
+                                <rect width="36" height="8" y="0" fill="#CE1126"/>
+                                <rect width="36" height="8" y="8" fill="#FFFFFF"/>
+                                <rect width="36" height="8" y="16" fill="#000000"/>
+                                <text x="18" y="14.2" font-family="sans-serif" font-size="6.2" font-weight="bold" fill="#007A3D" text-anchor="middle">الله اكبر</text>
+                            </svg>
+                        </button>
+                        <button onclick="setLanguage('en')" id="lang-en" title="English (UK)" class="w-7 h-7 rounded-lg transition-all flex items-center justify-center">
+                            <svg class="w-4 h-3 rounded-[2px] shadow-xs" viewBox="0 0 60 30" xmlns="http://www.w3.org/2000/svg">
+                                <clipPath id="uk-clip"><path d="M0,0 v30 h60 v-30 z"/></clipPath>
+                                <g clip-path="url(#uk-clip)">
+                                    <path d="M0,0 v30 h60 v-30 z" fill="#012169"/>
+                                    <path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/>
+                                    <path d="M0,0 L60,30 M60,0 L0,30" stroke="#C8102E" stroke-width="3"/>
+                                    <path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"/>
+                                    <path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"/>
+                                </g>
+                            </svg>
+                        </button>
+                    </div>
+
+                    <!-- Theme Switcher Palette -->
+                    <div class="hidden sm:flex items-center gap-1 p-1 rounded-xl bg-surface-theme border border-theme">
+                        <button onclick="setTheme('midnight')" id="btn-midnight" title="Midnight Slate" class="w-7 h-7 rounded-lg text-xs font-bold transition-all flex items-center justify-center">
+                            <span class="w-3.5 h-3.5 rounded-full bg-indigo-500"></span>
+                        </button>
+                        <button onclick="setTheme('light')" id="btn-light" title="Clean Light" class="w-7 h-7 rounded-lg text-xs font-bold transition-all flex items-center justify-center">
+                            <span class="w-3.5 h-3.5 rounded-full bg-blue-500"></span>
+                        </button>
+                        <button onclick="setTheme('emerald')" id="btn-emerald" title="Deep Emerald" class="w-7 h-7 rounded-lg text-xs font-bold transition-all flex items-center justify-center">
+                            <span class="w-3.5 h-3.5 rounded-full bg-emerald-500"></span>
+                        </button>
+                        <button onclick="setTheme('amethyst')" id="btn-amethyst" title="Amethyst Purple" class="w-7 h-7 rounded-lg text-xs font-bold transition-all flex items-center justify-center">
+                            <span class="w-3.5 h-3.5 rounded-full bg-purple-500"></span>
+                        </button>
+                        <button onclick="setTheme('amber')" id="btn-amber" title="Carbon Amber" class="w-7 h-7 rounded-lg text-xs font-bold transition-all flex items-center justify-center">
+                            <span class="w-3.5 h-3.5 rounded-full bg-amber-500"></span>
+                        </button>
+                    </div>
+
+                    <!-- Mobile Navigation Toggle Button -->
+                    <button id="mobile-menu-btn" onclick="toggleMobileMenu()" aria-label="Toggle Navigation Menu" class="xl:hidden flex items-center justify-center p-2 rounded-xl bg-surface-theme border border-theme text-main-theme hover:border-accent-theme transition-all focus:outline-none">
+                        <i data-lucide="menu" id="menu-icon-open" class="w-5 h-5"></i>
+                        <i data-lucide="x" id="menu-icon-close" class="w-5 h-5 hidden"></i>
+                    </button>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Mobile Navigation Menu Dropdown Panel -->
+        <div id="mobile-menu" class="hidden xl:hidden border-t border-theme bg-surface-theme px-4 pt-3 pb-5 space-y-2 text-xs font-semibold fade-in">
+            <div class="flex sm:hidden items-center justify-between px-3 py-2 rounded-xl bg-card-theme border border-theme mb-2">
+                <span data-i18n="themeLabel" class="text-muted-theme">Theme</span>
+                <div class="flex items-center gap-1.5">
+                    <button onclick="setTheme('midnight')" class="w-5 h-5 rounded-full bg-indigo-500"></button>
+                    <button onclick="setTheme('light')" class="w-5 h-5 rounded-full bg-blue-500"></button>
+                    <button onclick="setTheme('emerald')" class="w-5 h-5 rounded-full bg-emerald-500"></button>
+                    <button onclick="setTheme('amethyst')" class="w-5 h-5 rounded-full bg-purple-500"></button>
+                    <button onclick="setTheme('amber')" class="w-5 h-5 rounded-full bg-amber-500"></button>
+                </div>
+            </div>
+
+            <a href="https://itbabylon.org" data-i18n="mobHome" class="block px-3 py-2.5 rounded-xl bg-card-theme border border-theme text-main-theme hover:border-accent-theme transition-all">
+                Home Portal
+            </a>
+            <a href="https://jiinc.uobabylon.edu.iq/" target="_blank" class="flex items-center gap-2 px-3 py-2.5 rounded-xl bg-card-theme border border-theme text-main-theme hover:border-accent-theme transition-all">
+                <i data-lucide="newspaper" class="w-4 h-4 accent-text"></i> <span data-i18n="navJournal">JIINC Journal</span>
+            </a>
+            <a href="https://moodle.itbabylon.org" target="_blank" class="flex items-center gap-2 px-3 py-2.5 rounded-xl bg-card-theme border border-theme text-main-theme hover:border-accent-theme transition-all">
+                <i data-lucide="book-open" class="w-4 h-4 accent-text"></i> <span data-i18n="mobMoodle">Moodle E-Learning</span>
+            </a>
+            <a href="https://booking.itbabylon.org" target="_blank" class="flex items-center gap-2 px-3 py-2.5 rounded-xl bg-card-theme border border-theme text-main-theme hover:border-accent-theme transition-all">
+                <i data-lucide="calendar" class="w-4 h-4 accent-text"></i> <span data-i18n="mobBooking">Hall Booking System</span>
+            </a>
+            <a href="https://rasana.itbabylon.org" target="_blank" data-i18n="mobRasana" class="block px-3 py-2.5 rounded-xl bg-card-theme border border-theme text-main-theme hover:border-accent-theme transition-all">
+                Rasana Academic Quality
+            </a>
+            <a href="https://exammon.itbabylon.org/" target="_blank" data-i18n="mobExams" class="block px-3 py-2.5 rounded-xl bg-card-theme border border-theme text-main-theme hover:border-accent-theme transition-all">
+                Exams Monitoring System
+            </a>
+            <a href="services.html" class="flex items-center gap-2 px-3 py-2.5 rounded-xl bg-card-theme border border-accent-theme text-main-theme shadow-glow transition-all">
+                <i data-lucide="layout-grid" class="w-4 h-4 accent-text"></i> <span data-i18n="mobServices">Web Services & Apps</span>
+            </a>
+        </div>
+    </nav>
+
+    <!-- Header / Hero Section -->
+    <header class="relative overflow-hidden py-10 sm:py-14 px-4 sm:px-6 lg:px-8 border-b border-theme bg-surface-theme">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            
+            <div class="lg:col-span-7 space-y-4 text-center lg:text-start">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold badge-bg badge-text border border-accent-theme">
+                    <i data-lucide="shield-check" class="w-3.5 h-3.5"></i>
+                    <span data-i18n="heroBadge">Bologna Process Standardized Institution</span>
+                </div>
+
+                <h1 class="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-main-theme leading-tight">
+                    <span data-i18n="heroTitlePre">College of</span> <span data-i18n="heroTitleHighlight" class="bg-clip-text text-transparent accent-gradient-bg">Information Technology</span>
+                </h1>
+
+                <p data-i18n="heroSubtitle" class="text-sm sm:text-base text-muted-theme max-w-2xl font-normal leading-relaxed mx-auto lg:mx-0">
+                    Driving innovation in information networks, enterprise software engineering, cyber defense, and cognitive AI systems at the University of Babylon.
+                </p>
+
+                <div class="pt-2 flex flex-wrap justify-center lg:justify-start gap-2 text-xs font-medium text-muted-theme">
+                    <span class="flex items-center gap-1.5"><i data-lucide="map-pin" class="w-4 h-4 accent-text"></i> <span data-i18n="heroLocation">Al Najaf St., Hillah, Babylon, Iraq</span></span>
+                </div>
+            </div>
+
+            <!-- Header Quick Stats Grid -->
+            <div class="lg:col-span-5 grid grid-cols-2 gap-3">
+                <div class="p-4 rounded-2xl bg-card-theme border border-theme shadow-sm hover:border-accent-theme transition-all">
+                    <div class="flex items-center justify-between">
+                        <span data-i18n="stat1Label" class="text-[11px] font-bold text-muted-theme uppercase tracking-wider">Departments</span>
+                        <i data-lucide="layers" class="w-4 h-4 accent-text"></i>
+                    </div>
+                    <div class="text-2xl sm:text-3xl font-black text-main-theme mt-2">04</div>
+                    <p data-i18n="stat1Sub" class="text-[11px] text-muted-theme mt-1">Specialized Academic Hubs</p>
+                </div>
+
+                <div class="p-4 rounded-2xl bg-card-theme border border-theme shadow-sm hover:border-accent-theme transition-all">
+                    <div class="flex items-center justify-between">
+                        <span data-i18n="stat2Label" class="text-[11px] font-bold text-muted-theme uppercase tracking-wider">Degrees</span>
+                        <i data-lucide="award" class="w-4 h-4 accent-text"></i>
+                    </div>
+                    <div data-i18n="stat2Val" class="text-2xl sm:text-3xl font-black text-main-theme mt-2">B.Sc - Ph.D</div>
+                    <p data-i18n="stat2Sub" class="text-[11px] text-muted-theme mt-1">Multi-Tier Accreditation</p>
+                </div>
+
+                <div class="p-4 rounded-2xl bg-card-theme border border-theme shadow-sm hover:border-accent-theme transition-all">
+                    <div class="flex items-center justify-between">
+                        <span data-i18n="stat3Label" class="text-[11px] font-bold text-muted-theme uppercase tracking-wider">Global Twinning</span>
+                        <i data-lucide="globe" class="w-4 h-4 accent-text"></i>
+                    </div>
+                    <div data-i18n="stat3Val" class="text-2xl sm:text-3xl font-black text-main-theme mt-2">2+2 UK</div>
+                    <p data-i18n="stat3Sub" class="text-[11px] text-muted-theme mt-1">Univ. of Northampton</p>
+                </div>
+
+                <div class="p-4 rounded-2xl bg-card-theme border border-theme shadow-sm hover:border-accent-theme transition-all">
+                    <div class="flex items-center justify-between">
+                        <span data-i18n="stat4Label" class="text-[11px] font-bold text-muted-theme uppercase tracking-wider">Tech Alliance</span>
+                        <i data-lucide="terminal" class="w-4 h-4 accent-text"></i>
+                    </div>
+                    <div class="text-2xl sm:text-3xl font-black text-main-theme mt-2">Huawei / MS</div>
+                    <p data-i18n="stat4Sub" class="text-[11px] text-muted-theme mt-1">Industry Certified Labs</p>
+                </div>
+            </div>
+
+        </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 flex-grow w-full space-y-8">
+        
+        <!-- Search & Filter Controls -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+                <h2 data-i18n="dirTitle" class="text-lg font-bold text-main-theme">Departmental Directory</h2>
+                <p data-i18n="dirSubtitle" class="text-xs text-muted-theme">Select a department below to explore curriculum, research, and career paths.</p>
+            </div>
+
+            <div class="relative min-w-[260px] sm:w-80">
+                <i data-lucide="search" class="w-4 h-4 text-muted-theme absolute start-3 top-1/2 -translate-y-1/2"></i>
+                <input type="text" id="search-input" onkeyup="filterDepartments()" data-i18n-placeholder="searchPlaceholder" placeholder="Search subjects, degrees or skills..." 
+                       class="w-full ps-9 pe-4 py-2.5 rounded-xl bg-surface-theme border border-theme text-xs text-main-theme placeholder:text-muted-theme focus:outline-none focus:border-accent-theme transition-colors shadow-sm">
+            </div>
+        </div>
+
+        <!-- Department Select Cards Grid -->
+        <div id="dept-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+
+        <!-- Detailed Department View Container -->
+        <div id="dept-detail-container" class="bg-surface-theme border border-theme rounded-3xl p-6 sm:p-8 lg:p-10 shadow-glow transition-all"></div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-surface-theme border-t border-theme py-8 px-4 mt-auto">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-muted-theme text-center md:text-start">
+            <div>
+                <p data-i18n="footerTitle" class="font-bold text-main-theme">University of Babylon — College of Information Technology</p>
+                <p data-i18n="footerSub" class="text-[11px] mt-0.5">Interactive Departmental Infographic Directory • All rights reserved.</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-4 text-xs justify-center md:justify-start">
+                <a href="https://itbabylon.org" data-i18n="footerHome" class="hover:text-main-theme transition-colors">Portal Home</a>
+                <a href="services.html" data-i18n="footerServices" class="hover:text-main-theme transition-colors">Web Services</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript Application Logic -->
+    <script>
+        const i18n = {
+            en: {
+                pageTitle: 'College of IT — University of Babylon',
+                brandTitle: 'IT Babylon',
+                brandSubtitle: 'University of Babylon',
+                navHome: 'Home',
+                navJournal: 'JIINC Journal',
+                navMoodle: 'Moodle',
+                navBooking: 'Booking',
+                navRasana: 'Rasana',
+                navExams: 'Exams Portal',
+                navServices: 'Web Services',
+                themeLabel: 'Theme',
+                mobHome: 'Home Portal',
+                mobMoodle: 'Moodle E-Learning',
+                mobBooking: 'Hall Booking System',
+                mobRasana: 'Rasana Academic Quality',
+                mobExams: 'Exams Monitoring System',
+                mobServices: 'Web Services & Apps',
+                heroBadge: 'Bologna Process Standardized Institution',
+                heroTitlePre: 'College of',
+                heroTitleHighlight: 'Information Technology',
+                heroSubtitle: 'Driving innovation in information networks, enterprise software engineering, cyber defense, and cognitive AI systems at the University of Babylon.',
+                heroLocation: 'Al Najaf St., Hillah, Babylon, Iraq',
+                stat1Label: 'Departments',
+                stat1Sub: 'Specialized Academic Hubs',
+                stat2Label: 'Degrees',
+                stat2Val: 'B.Sc - Ph.D',
+                stat2Sub: 'Multi-Tier Accreditation',
+                stat3Label: 'Global Twinning',
+                stat3Val: '2+2 UK',
+                stat3Sub: 'Univ. of Northampton',
+                stat4Label: 'Tech Alliance',
+                stat4Sub: 'Industry Certified Labs',
+                dirTitle: 'Departmental Directory',
+                dirSubtitle: 'Select a department below to explore curriculum, research, and career paths.',
+                searchPlaceholder: 'Search subjects, degrees or skills...',
+                selectedHub: 'Selected Academic Hub',
+                coreHeading: 'Core Academic Focus',
+                researchHeading: 'Active Research Hubs',
+                partnersHeading: 'Academic & Industry Partners',
+                careersHeading: 'Graduate Career Paths',
+                footerTitle: 'University of Babylon — College of Information Technology',
+                footerSub: 'Interactive Departmental Infographic Directory • All rights reserved.',
+                footerHome: 'Portal Home',
+                footerServices: 'Web Services',
+                departments: {
+                    network: {
+                        id: 'network',
+                        title: 'Information Networks',
+                        tagline: 'Cloud Architectures & Web Systems',
+                        icon: 'network',
+                        degrees: ['B.Sc. Degree', 'M.Sc. Program', 'Ph.D. Doctorate'],
+                        core: ['Network Management', 'Cloud Infrastructure', 'Software-Defined Networks (SDN)', 'Web System Security'],
+                        research: [
+                            { title: 'WSN & VANET Systems', desc: 'Clustering algorithms and intelligent transport protocol design.' },
+                            { title: 'DNS Security & Tunneling', desc: 'Real-time threat detection and DNS tunneling mitigation.' },
+                            { title: 'Sustainable Computing', desc: 'AI-driven resource optimization for lower-emission data centers.' }
+                        ],
+                        partners: ['UON Twinning Program (2+2 UK)', 'Huawei ICT Academy', 'Springer Academic'],
+                        careers: ['Network Engineer', 'Cloud Architect', 'Web Security Specialist']
+                    },
+                    software: {
+                        id: 'software',
+                        title: 'Software Dept.',
+                        tagline: 'Enterprise Architectures & AI',
+                        icon: 'code-2',
+                        degrees: ['B.Sc. Degree', 'M.Sc. Program', 'Ph.D. Doctorate'],
+                        core: ['Artificial Intelligence', 'Deep Learning', 'System Automation', 'Medical Image Analytics'],
+                        research: [
+                            { title: 'AI & Medical Diagnostics', desc: 'Cellular representations and intelligent visual Q&A systems.' },
+                            { title: 'Remote Sensing', desc: 'Machine learning applied to satellite image mapping.' }
+                        ],
+                        partners: ['UON Twinning Program (2+2 UK)', 'Microsoft Academic', 'Huawei Dev Lab'],
+                        careers: ['Software Engineer', 'AI Solutions Developer', 'Systems Architect']
+                    },
+                    cyber: {
+                        id: 'cyber',
+                        title: 'Cybersecurity Dept.',
+                        tagline: 'Digital Forensics & Defense',
+                        icon: 'shield-alert',
+                        degrees: ['B.Sc. Degree', 'M.Sc. Cybersecurity'],
+                        core: ['Threat Analysis', 'Secure Coding', 'Digital Forensics', 'Risk Management'],
+                        research: [
+                            { title: 'Intrusion Detection Systems', desc: 'Autonomous active network defense frameworks.' },
+                            { title: 'Post-Quantum Crypto', desc: 'Quantum-resistant encryption and hardware security.' }
+                        ],
+                        partners: ['Global Security Coalitions', 'Industry Alliance Hubs'],
+                        careers: ['Cybersecurity Analyst', 'Security Engineer', 'Penetration Tester']
+                    },
+                    ai: {
+                        id: 'ai',
+                        title: 'Artificial Intelligence',
+                        tagline: 'Cognitive Computing & Robotics',
+                        icon: 'brain-circuit',
+                        degrees: ['B.Sc. Artificial Intelligence'],
+                        core: ['Machine Learning', 'Computer Vision', 'Natural Language Processing', 'Generative AI'],
+                        research: [
+                            { title: 'Cognitive Neural Computing', desc: 'Simulating complex human-like thought patterns.' },
+                            { title: 'Spatial Robotics & Vision', desc: 'Real-time spatial mapping and autonomous navigation.' }
+                        ],
+                        partners: ['Global AI Open Research', 'Huawei AI Innovation Lab'],
+                        careers: ['Machine Learning Engineer', 'Computer Vision Scientist', 'AI Researcher']
+                    }
+                }
+            },
+            ar: {
+                pageTitle: 'كلية تكنولوجيا المعلومات — جامعة بابل',
+                brandTitle: 'تكنولوجيا المعلومات',
+                brandSubtitle: 'جامعة بابل',
+                navHome: 'الرئيسية',
+                navJournal: 'مجلة JIINC العلمية',
+                navMoodle: 'منصة مودل',
+                navBooking: 'حجز القاعات',
+                navRasana: 'نظام الرصانة',
+                navExams: 'بوابة الامتحانات',
+                navServices: 'الخدمات الإلكترونية',
+                themeLabel: 'المظهر',
+                mobHome: 'البوابة الرئيسية',
+                mobMoodle: 'منصة التعليم الإلكتروني (Moodle)',
+                mobBooking: 'نظام حجز القاعات والمختبرات',
+                mobRasana: 'نظام الرصانة العلمية',
+                mobExams: 'نظام إدارة ومراقبة الامتحانات',
+                mobServices: 'الخدمات والتطبيقات الإلكترونية',
+                heroBadge: 'مؤسسة أكاديمية معتمدة وفق مسار بولونيا',
+                heroTitlePre: 'كلية',
+                heroTitleHighlight: 'تكنولوجيا المعلومات',
+                heroSubtitle: 'نقود الابتكار في شبكات المعلومات، وهندسة البرمجيات المؤسسية، والأمن السيبراني، وأنظمة الذكاء الاصطناعي المعرفي في جامعة بابل.',
+                heroLocation: 'شارع النجف، الحلة، محافظة بابل، العراق',
+                stat1Label: 'الأقسام العلمية',
+                stat1Sub: 'مراكز أكاديمية متخصصة',
+                stat2Label: 'الشهادات الممنوحة',
+                stat2Val: 'بكالوريوس - دكتوراه',
+                stat2Sub: 'اعتمادية أكاديمية متعددة المستويات',
+                stat3Label: 'التوأمة الدولية',
+                stat3Val: '2+2 بريطانيا',
+                stat3Sub: 'جامعة نورثهامبتون البريطانية',
+                stat4Label: 'التحالفات التقنية',
+                stat4Sub: 'مختبرات معتمدة صناعياً',
+                dirTitle: 'دليل الأقسام العلمية',
+                dirSubtitle: 'اختر قسماً أدناه لاستعراض المناهج الدراسية، المحاور البحثية، والمسارات المهنية.',
+                searchPlaceholder: 'ابحث عن التخصصات، الشهادات أو المهارات...',
+                selectedHub: 'القسم العلمي المختار',
+                coreHeading: 'المحاور الأكاديمية الأساسية',
+                researchHeading: 'المجموعات البحثية النشطة',
+                partnersHeading: 'الشركاء الأكاديميون والصناعيون',
+                careersHeading: 'المسارات الوظيفية للخريجين',
+                footerTitle: 'جامعة بابل — كلية تكنولوجيا المعلومات',
+                footerSub: 'الدليل التفاعلي للأقسام العلمية • جميع الحقوق محفوظة.',
+                footerHome: 'البوابة الرئيسية',
+                footerServices: 'الخدمات الإلكترونية',
+                departments: {
+                    network: {
+                        id: 'network',
+                        title: 'قسم شبكات المعلومات',
+                        tagline: 'البنى السحابية وأنظمة الويب',
+                        icon: 'network',
+                        degrees: ['بكالوريوس', 'ماجستير', 'دكتوراه'],
+                        core: ['إدارة الشبكات', 'البنية التحتية السحابية', 'الشبكات المعرّفة بالبرمجيات (SDN)', 'أمن أنظمة الويب'],
+                        research: [
+                            { title: 'شبكات الاستشعار والمركبات (WSN & VANET)', desc: 'خوارزميات التجميع وتصميم بروتوكولات النقل الذكية.' },
+                            { title: 'أمن نظام أسماء النطاقات (DNS)', desc: 'الكشف الآني عن التهديدات والحد من هجمات الأنفاق (Tunneling).' },
+                            { title: 'الحوسبة المستدامة', desc: 'تحسين الموارد بالذكاء الاصطناعي لتقليل انبعاثات مراكز البيانات.' }
+                        ],
+                        partners: ['برنامج التوأمة (2+2) جامعة نورثهامبتون', 'أكاديمية هواوي لتكنولوجيا المعلومات', 'دار نشر Springer'],
+                        careers: ['مهندس شبكات', 'مهندس بنية سحابية', 'أخصائي أمن الويب']
+                    },
+                    software: {
+                        id: 'software',
+                        title: 'قسم البرمجيات',
+                        tagline: 'هندسة البرمجيات المؤسسية والذكاء الاصطناعي',
+                        icon: 'code-2',
+                        degrees: ['بكالوريوس', 'ماجستير', 'دكتوراه'],
+                        core: ['الذكاء الاصطناعي', 'التعلم العميق', 'أتمتة الأنظمة', 'تحليل الصور الطبية'],
+                        research: [
+                            { title: 'الذكاء الاصطناعي والتشخيص الطبي', desc: 'التمثيل الخلوي وأنظمة الإجابة البصرية الذكية.' },
+                            { title: 'الاستشعار عن بُعد', desc: 'تطبيقات تعلم الآلة في تحليل ورسم خرائط صور الأقمار الصناعية.' }
+                        ],
+                        partners: ['برنامج التوأمة (2+2) جامعة نورثهامبتون', 'مايكروسوفت الأكاديمية', 'مختبر هواوي للتطوير'],
+                        careers: ['مهندس برمجيات', 'مطور حلول الذكاء الاصطناعي', 'مهندس معمارية الأنظمة']
+                    },
+                    cyber: {
+                        id: 'cyber',
+                        title: 'قسم الأمن السيبراني',
+                        tagline: 'التحقيق الجنائي الرقمي والدفاع السيبراني',
+                        icon: 'shield-alert',
+                        degrees: ['بكالوريوس', 'ماجستير الأمن السيبراني'],
+                        core: ['تحليل التهديدات السيبرانية', 'البرمجة الآمنة', 'التحقيق الجنائي الرقمي', 'إدارة المخاطر الأمنية'],
+                        research: [
+                            { title: 'أنظمة كشف التسلل (IDS)', desc: 'أُطر الدفاع النشط والمستقل لحماية الشبكات.' },
+                            { title: 'التشفير ما بعد الكمّي', desc: 'خوارزميات التشفير المقاومة للحوسبة الكمومية وأمن العتاد.' }
+                        ],
+                        partners: ['تحالفات الأمن السيبراني الدولية', 'مراكز الابتكار الصناعي'],
+                        careers: ['محلل أمن سيبراني', 'مهندس أمن معلومات', 'مختبر اختراق أخلاقي']
+                    },
+                    ai: {
+                        id: 'ai',
+                        title: 'قسم الذكاء الاصطناعي',
+                        tagline: 'الحوسبة المعرفية والروبوتات',
+                        icon: 'brain-circuit',
+                        degrees: ['بكالوريوس الذكاء الاصطناعي'],
+                        core: ['تعلم الآلة', 'الرؤية الحاسوبية', 'معالجة اللغات الطبيعية (NLP)', 'الذكاء الاصطناعي التوليدي'],
+                        research: [
+                            { title: 'الحوسبة العصبية المعرفية', desc: 'محاكاة أنماط التفكير البشري المعقدة.' },
+                            { title: 'الروبوتات المكانية والرؤية', desc: 'بناء الخرائط المكانية الآنية والملاحة الذاتية.' }
+                        ],
+                        partners: ['مبادرات أبحاث الذكاء الاصطناعي المفتوحة', 'مختبر هواوي للابتكار'],
+                        careers: ['مهندس تعلم آلة', 'باحث في الرؤية الحاسوبية', 'باحث ذكاء اصطناعي']
+                    }
+                }
+            }
+        };
+
+        let activeLang = localStorage.getItem('itbabylon_lang') || 'en';
+        let activeTheme = localStorage.getItem('itbabylon_theme') || 'light';
+        let activeDeptKey = 'network';
+
+        function setLanguage(lang) {
+            activeLang = lang;
+            localStorage.setItem('itbabylon_lang', lang);
+
+            const htmlEl = document.documentElement;
+            htmlEl.setAttribute('lang', lang);
+            htmlEl.setAttribute('dir', lang === 'ar' ? 'rtl' : 'ltr');
+
+            const dict = i18n[lang];
+            document.title = dict.pageTitle;
+
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (dict[key]) el.textContent = dict[key];
+            });
+
+            document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+            const key = el.getAttribute('data-i18n-placeholder');
+                if (dict[key]) el.setAttribute('placeholder', dict[key]);
+            });
+
+            ['ar', 'en'].forEach(l => {
+                const btn = document.getElementById(`lang-${l}`);
+                if (btn) {
+                    btn.className = l === lang
+                        ? 'w-7 h-7 rounded-lg transition-all flex items-center justify-center ring-2 ring-indigo-500/80 bg-card-theme'
+                        : 'w-7 h-7 rounded-lg transition-all flex items-center justify-center opacity-55 hover:opacity-100';
+                }
+            });
+
+            renderApp();
+        }
+
+        function setTheme(themeKey) {
+            activeTheme = themeKey;
+            localStorage.setItem('itbabylon_theme', themeKey);
+            document.documentElement.setAttribute('data-theme', themeKey);
+            
+            ['midnight', 'light', 'emerald', 'amethyst', 'amber'].forEach(t => {
+                const btn = document.getElementById(`btn-${t}`);
+                if (btn) {
+                    btn.className = t === themeKey
+                        ? 'w-7 h-7 rounded-lg text-xs font-bold transition-all flex items-center justify-center ring-2 ring-indigo-500/80 bg-card-theme'
+                        : 'w-7 h-7 rounded-lg text-xs font-bold transition-all flex items-center justify-center opacity-60 hover:opacity-100';
+                }
+            });
+        }
+
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            const openIcon = document.getElementById('menu-icon-open');
+            const closeIcon = document.getElementById('menu-icon-close');
+            if (!menu) return;
+            const isHidden = menu.classList.contains('hidden');
+            menu.classList.toggle('hidden', !isHidden);
+            if (openIcon) openIcon.classList.toggle('hidden', isHidden);
+            if (closeIcon) closeIcon.classList.toggle('hidden', !isHidden);
+        }
+
+        function setActiveDept(id) {
+            activeDeptKey = id;
+            renderApp();
+        }
+
+        function filterDepartments() {
+            const query = (document.getElementById('search-input')?.value || '').toLowerCase().trim();
+            const currentDepts = i18n[activeLang].departments;
+
+            Object.values(currentDepts).forEach(dept => {
+                const cardEl = document.getElementById(`card-${dept.id}`);
+                if (!cardEl) return;
+
+                const enDept = i18n.en.departments[dept.id];
+                const match =
+                    dept.title.toLowerCase().includes(query) ||
+                    dept.tagline.toLowerCase().includes(query) ||
+                    dept.degrees.some(d => d.toLowerCase().includes(query)) ||
+                    dept.core.some(c => c.toLowerCase().includes(query)) ||
+                    enDept.title.toLowerCase().includes(query) ||
+                    enDept.core.some(c => c.toLowerCase().includes(query));
+
+                cardEl.style.display = match ? 'block' : 'none';
+            });
+        }
+
+        function renderGrid() {
+            const container = document.getElementById('dept-grid');
+            if (!container) return;
+
+            const currentDepts = i18n[activeLang].departments;
+
+            container.innerHTML = Object.values(currentDepts).map(dept => {
+                const isActive = dept.id === activeDeptKey;
+                const borderClass = isActive ? 'border-accent-theme shadow-glow ring-2 ring-indigo-500/20' : 'border-theme hover:border-accent-theme';
+                const bgClass = isActive ? 'bg-surface-theme' : 'bg-card-theme';
+
+                return `
+                    <div id="card-${dept.id}" onclick="setActiveDept('${dept.id}')" 
+                         class="dept-card p-5 rounded-2xl border ${borderClass} ${bgClass} cursor-pointer transition-all hover:scale-[1.01] group">
+                        <div class="flex items-center gap-3.5 mb-3">
+                            <div class="p-3 rounded-xl accent-soft-bg flex items-center justify-center shrink-0">
+                                <i data-lucide="${dept.icon}" class="w-5 h-5 accent-text"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-extrabold text-sm text-main-theme group-hover:text-indigo-400 transition-colors">${dept.title}</h3>
+                                <p class="text-xs text-muted-theme line-clamp-1">${dept.tagline}</p>
+                            </div>
+                        </div>
+                        <div class="flex flex-wrap gap-1 mt-2">
+                            ${dept.degrees.map(d => `<span class="px-2 py-0.5 rounded text-[10px] font-bold badge-bg badge-text">${d}</span>`).join('')}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function renderDetail() {
+            const container = document.getElementById('dept-detail-container');
+            if (!container) return;
+
+            const dict = i18n[activeLang];
+            const d = dict.departments[activeDeptKey];
+            if (!d) return;
+
+            container.innerHTML = `
+                <div class="fade-in space-y-8">
+                    
+                    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-theme">
+                        <div>
+                            <span class="text-xs font-bold uppercase tracking-wider accent-text">${dict.selectedHub}</span>
+                            <h2 class="text-2xl sm:text-3xl font-black text-main-theme mt-1">${d.title}</h2>
+                            <p class="text-xs text-muted-theme mt-0.5">${d.tagline}</p>
+                        </div>
+                        <div class="flex flex-wrap gap-2">
+                            ${d.degrees.map(deg => `<span class="px-3 py-1 rounded-lg bg-card-theme border border-theme text-xs font-bold text-main-theme">${deg}</span>`).join('')}
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                        
+                        <div class="space-y-4">
+                            <h3 class="text-xs font-bold uppercase tracking-wider text-muted-theme flex items-center gap-2">
+                                <i data-lucide="book-open" class="w-4 h-4 accent-text"></i> ${dict.coreHeading}
+                            </h3>
+                            <div class="space-y-2">
+                                ${d.core.map(skill => `
+                                    <div class="p-3.5 rounded-xl bg-card-theme border border-theme text-xs font-semibold text-main-theme flex items-center gap-2.5">
+                                        <div class="w-2 h-2 rounded-full accent-bg shrink-0"></div>
+                                        ${skill}
+                                    </div>
+                                `).join('')}
+                            </div>
+                        </div>
+
+                        <div class="space-y-4">
+                            <h3 class="text-xs font-bold uppercase tracking-wider text-muted-theme flex items-center gap-2">
+                                <i data-lucide="microscope" class="w-4 h-4 accent-text"></i> ${dict.researchHeading}
+                            </h3>
+                            <div class="space-y-3">
+                                ${d.research.map(r => `
+                                    <div class="p-4 rounded-xl bg-card-theme border border-theme space-y-1">
+                                        <h4 class="text-xs font-extrabold text-main-theme">${r.title}</h4>
+                                        <p class="text-xs text-muted-theme leading-relaxed">${r.desc}</p>
+                                    </div>
+                                `).join('')}
+                            </div>
+                        </div>
+
+                        <div class="space-y-6">
+                            <div class="space-y-3">
+                                <h3 class="text-xs font-bold uppercase tracking-wider text-muted-theme flex items-center gap-2">
+                                    <i data-lucide="handshake" class="w-4 h-4 accent-text"></i> ${dict.partnersHeading}
+                                </h3>
+                                <div class="space-y-2">
+                                    ${d.partners.map(p => `
+                                        <div class="p-3 rounded-xl bg-card-theme border border-theme text-xs font-semibold text-main-theme flex items-center gap-2.5">
+                                            <i data-lucide="check-circle-2" class="w-3.5 h-3.5 accent-text shrink-0"></i>
+                                            ${p}
+                                        </div>
+                                    `).join('')}
+                                </div>
+                            </div>
+
+                            <div class="space-y-3">
+                                <h3 class="text-xs font-bold uppercase tracking-wider text-muted-theme flex items-center gap-2">
+                                    <i data-lucide="briefcase" class="w-4 h-4 accent-text"></i> ${dict.careersHeading}
+                                </h3>
+                                <div class="flex flex-wrap gap-2">
+                                    ${d.careers.map(c => `
+                                        <span class="px-3 py-1.5 rounded-xl badge-bg badge-text border border-accent-theme text-xs font-bold">
+                                            ${c}
+                                        </span>
+                                    `).join('')}
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderApp() {
+            renderGrid();
+            renderDetail();
+            filterDepartments();
+            try {
+                if (typeof lucide !== 'undefined' && lucide.createIcons) {
+                    lucide.createIcons();
+                }
+            } catch (err) {
+                console.error(err);
+            }
+        }
+
+        function init() {
+            setTheme(activeTheme);
+            setLanguage(activeLang);
+        }
+
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', init);
+        } else {
+            init();
+        }
+    </script>
+</body>
+</html>
